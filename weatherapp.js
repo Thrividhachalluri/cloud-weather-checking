@@ -25,17 +25,17 @@ async function checkweather(city){
 
     
     if(data.weather[0].main=="Clouds"){
-        weatherIcon.src="clouds.png";
+        weatherIcon.src="./cloud images/clouds.png";
     }else if(data.weather[0].main=="Clear"){
-        weatherIcon.src="clear.png";
+        weatherIcon.src="./cloud images/clear.png";
     }else if(data.weather[0].main=="Rain"){
-        weatherIcon.src="rain.png";
+        weatherIcon.src="./cloud images/rain.png";
    }else if(data.weather[0].main=="Drizzle"){
-        weatherIcon.src="drizzle.png";
+        weatherIcon.src="./cloud images/drizzle.png";
    }else if(data.weather[0].main=="Mist"){
-        weatherIcon.src="mist.png";
+        weatherIcon.src="./cloud images/mist.png";
    }else if(data.weather[0].main=="Snow"){
-        weatherIcon.src="snow.png";
+        weatherIcon.src="./cloud images/snow.png";
 }
 document.querySelector(".weather").style.display="block";
 document.querySelector(".error").style.display="none";
@@ -46,4 +46,12 @@ document.querySelector(".error").style.display="none";
     
 searchbtn.addEventListener("click",()=>{
     checkweather(searchBox.value);
+    searchBox.value="";
+
+});
+    searchBox.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+        checkweather(searchBox.value);
+        searchBox.value = "";
+    }
 });
